@@ -1,0 +1,15 @@
+.DS_Store
+/docs/
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+.build/
+*.dmg
+*.pkg
+*.xcarchive
+.env
+*.local
+
+__pycache__/
+*.pyc

@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Noch \u2014 Now Playing",
+  "version": "0.2.0",
+  "description": "Shows artwork and playback from connected web players in Noch.",
+  "permissions": [
+    "nativeMessaging",
+    "storage",
+    "alarms",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://music.youtube.com/*",
+    "https://www.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://music.youtube.com/*",
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "adapter.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://music.youtube.com/*",
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "page-identity.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ],
+  "action": {
+    "default_title": "Connect this music tab to Noch"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzA4ynYRpXK4L0WgbY11oTr0vITB6WBx8dd9i2TcOi9RbJuNNseSy0imu/Vpc5A/tVjsNdXFYWFl4XKMYQF8LecHb+9d5LdJEuefxgocabisfoE1Mqxbbust6No4bViBUZYBlWmerUJVCy6bphUyma49E32u/6dLC1mLsve+lH+7oS/Ig1tbTmWuqJpvpQG2hXOD2kU2jESH00mFhilefvwvOHyva1xtUtd1KKX17IZxrwn9K/mihqPJWGvVuN93OhOmzG+VyG12/ne+u3fIJCGIU6a4UuLito4qqh6zsXb1eJexL7KvVO+Cjpr0SvoXiJ+nnXCs81hCI/fqXydDoiwIDAQAB"
+}
