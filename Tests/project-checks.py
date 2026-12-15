@@ -35,6 +35,7 @@ for script in manifest['content_scripts']:
 with Path('Noch/Noch.entitlements').open('rb') as file:
     entitlements = plistlib.load(file)
 assert entitlements['com.apple.security.app-sandbox']
+assert entitlements['com.apple.security.device.audio-input'], 'Core Audio tap input requires sandbox audio input access'
 assert set(entitlements['com.apple.security.scripting-targets']['com.apple.Music']) == {'com.apple.Music.playback', 'com.apple.Music.library.read'}
 assert entitlements['com.apple.security.temporary-exception.apple-events'] == ['com.spotify.client']
 print('Project checks passed: bundled/signed helper, extension resources, normal app lifecycle, fixed extension identity and scoped permissions.')
@@ -54,3 +55,20 @@ for key in framework_sources['files']:
     assert Path(source).is_file()
     assert '/src/test/' not in source, 'Do not bundle/run the synthetic playback test app'
 print('System adapter checks passed: embedded framework, source dependency, script/license resources and Noch display name.')
+
+widget_id, widget = next((key, value) for key, value in objects.items() if value.get('isa') == 'PBXNativeTarget' and value.get('name') == 'NochWidget')
+assert any(objects[key]['target'] == widget_id for key in app['dependencies'])
+widget_embed = next(value for value in phases if value['isa'] == 'PBXCopyFilesBuildPhase' and (str(value.get('dstSubfolderSpec')) == '13' or value.get('dstSubfolder') == 'PlugIns'))
+assert any(objects[objects[key]['fileRef']].get('path') == 'NochWidget.appex' for key in widget_embed['files'])
+with Path('WidgetSupport/Widget.entitlements').open('rb') as file:
+    widget_entitlements = plistlib.load(file)
+assert widget_entitlements['com.apple.security.app-sandbox']
+assert widget_entitlements['com.apple.security.application-groups'] == entitlements['com.apple.security.application-groups'] == ['group.com.Noch']
+with Path('WidgetSupport/Info.plist').open('rb') as file:
+    assert plistlib.load(file)['NSExtension']['NSExtensionPointIdentifier'] == 'com.apple.widgetkit-extension'
+for target in (app, widget):
+    source_phase = next(objects[key] for key in target['buildPhases'] if objects[key]['isa'] == 'PBXSourcesBuildPhase')
+    assert any(objects[objects[key]['fileRef']].get('path') == 'Shared/NativeMusicWidget.swift' for key in source_phase['files'])
+for config in objects[app['buildConfigurationList']]['buildConfigurations']:
+    assert objects[config]['buildSettings'].get('INFOPLIST_KEY_NSAudioCaptureUsageDescription')
+print('Native widget checks passed: embedded extension, shared intent source, matching App Groups, and audio usage description.')

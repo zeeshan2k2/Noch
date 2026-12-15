@@ -19,6 +19,9 @@ final class PreferencesStore {
     var spotifyEnabled: Bool {
         didSet { UserDefaults.standard.set(spotifyEnabled, forKey: "spotifyEnabled") }
     }
+    var audioReactiveBars: Bool {
+        didSet { UserDefaults.standard.set(audioReactiveBars, forKey: "audioReactiveBars") }
+    }
     var playbackBars: Bool {
         didSet { UserDefaults.standard.set(playbackBars, forKey: "playbackBars") }
     }
@@ -26,6 +29,7 @@ final class PreferencesStore {
     private(set) var loginEnabled = false
     var loginError: String?
     init() {
+        audioReactiveBars = UserDefaults.standard.object(forKey: "audioReactiveBars") as? Bool ?? true
         browserFallbackEnabled = UserDefaults.standard.bool(forKey: "browserFallbackEnabled")
         isEnabled = UserDefaults.standard.object(forKey: "isEnabled") as? Bool ?? true
         if UserDefaults.standard.bool(forKey: "systemDetectionDefaultV1") {

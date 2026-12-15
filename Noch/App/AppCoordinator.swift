@@ -8,6 +8,7 @@ final class AppCoordinator: NSObject, NSApplicationDelegate {
     let presentation = NotchPresentationStore()
     let browserSetup = BrowserConnectionSetup()
     private lazy var sources = MediaSourceHub(preferences: preferences)
+    private var nativeWidget: NativeWidgetPublisher?
     private var panelController: NotchPanelController?
     private var statusItem: NSStatusItem?
     private var controlWindow: NSWindow?
@@ -21,6 +22,8 @@ final class AppCoordinator: NSObject, NSApplicationDelegate {
         panelController?.openSettings = { [weak self] in self?.showControls() }
         playback.onAvailabilityChanged = { [weak self] in
             self?.panelController?.refreshVisibility()
+            self?.nativeWidget?.refresh()
+            if let self { AudioReactiveMeter.shared.configure(enabled: self.preferences.audioReactiveBars && self.preferences.playbackBars, playing: self.playback.isPlaying) }
             guard let self else { return }
             self.connectionItem?.title = !self.preferences.isEnabled ? "Noch is off" : self.playback.hasTrack ? "Music connected" : "Waiting for music"
         }
@@ -28,6 +31,8 @@ final class AppCoordinator: NSObject, NSApplicationDelegate {
         browserSetup.refreshConfiguration()
         if preferences.isEnabled { connectLive() }
         else { playback.disconnect() }
+        nativeWidget = NativeWidgetPublisher(playback: playback)
+        nativeWidget?.refresh()
         showControls()
     }
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
@@ -109,5 +114,5 @@ final class AppCoordinator: NSObject, NSApplicationDelegate {
         controlWindow?.makeKeyAndOrderFront(nil)
     }
     @objc private func quit() { NSApp.terminate(nil) }
-    func applicationWillTerminate(_ notification: Notification) { playback.disconnect(); panelController?.stop() }
+    func applicationWillTerminate(_ notification: Notification) { playback.disconnect(); panelController?.stop(); nativeWidget?.stop() }
 }

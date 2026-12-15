@@ -26,6 +26,14 @@ struct SettingsView: View {
                         .toggleStyle(.switch).fixedSize().accessibilityLabel("Enable Noch")
                 }
                 nowPlaying
+                VStack(alignment: .leading, spacing: 8) {
+                    Label("Apple desktop widget", systemImage: "square.grid.2x2").font(.headline)
+                    Text("Right-click your desktop → Edit Widgets → Noch → Noch Music. Choose small or medium.")
+                        .font(.callout).foregroundStyle(.secondary)
+                    Text("Widget updates are scheduled by macOS. Open Noch for live scrubbing.").font(.caption).foregroundStyle(.secondary)
+                    Text(NativeWidgetStatus.shared.message).font(.caption).foregroundStyle(.secondary)
+                    Button("Refresh Widget") { NativeWidgetStatus.shared.refresh?() }.controlSize(.small)
+                }.padding(18).background(.background, in: RoundedRectangle(cornerRadius: 16))
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {
                         Label("Automatic detection", systemImage: "waveform").font(.headline)
@@ -67,6 +75,12 @@ struct SettingsView: View {
                 DisclosureGroup("Preferences") {
                     VStack(alignment: .leading, spacing: 12) {
                         Toggle("Animate playback bars", isOn: $preferences.playbackBars)
+                        Toggle("React to system audio", isOn: $preferences.audioReactiveBars)
+                        Text("Uses system output, including other sounds playing on your Mac. No microphone or audio files.").font(.caption).foregroundStyle(.secondary)
+                        if preferences.audioReactiveBars {
+                            Text(AudioReactiveMeter.shared.status).font(.caption).foregroundStyle(.secondary)
+                            Button("Retry Audio Access") { AudioReactiveMeter.shared.retry(playing: playback.isPlaying) }.controlSize(.small)
+                        }
                         Toggle("Open Noch at login", isOn: Binding(get: { preferences.loginEnabled }, set: { preferences.setLoginEnabled($0) }))
                         Text(preferences.loginStatus).font(.caption).foregroundStyle(.secondary)
                         if preferences.loginStatus.contains("Approval") {
@@ -83,6 +97,8 @@ struct SettingsView: View {
         .background(Color(nsColor: .windowBackgroundColor))
         .frame(minWidth: 590, idealWidth: 620, minHeight: 570, idealHeight: 640)
         .onAppear { preferences.refreshLoginStatus() }
+        .onChange(of: preferences.audioReactiveBars) { _, _ in AudioReactiveMeter.shared.configure(enabled: preferences.audioReactiveBars && preferences.playbackBars, playing: playback.isPlaying) }
+        .onChange(of: preferences.playbackBars) { _, _ in AudioReactiveMeter.shared.configure(enabled: preferences.audioReactiveBars && preferences.playbackBars, playing: playback.isPlaying) }
         .sheet(isPresented: $showingBrowserSetup) { BrowserSetupView(setup: browserSetup) }
     }
     private var nowPlaying: some View {

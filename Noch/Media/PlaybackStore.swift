@@ -96,6 +96,7 @@ final class PlaybackStore {
                     guard !Task.isCancelled, snapshot?.track == track else { return }
                     artwork = image
                     artworkMessage = image == nil ? "Artwork is unavailable for this track." : nil
+                    onAvailabilityChanged?()
                 }
             } else if next?.track != nil { artworkMessage = "The source did not provide artwork." }
 

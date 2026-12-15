@@ -7,28 +7,32 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		08B04D4D9B1DC3396E77A446 /* Vendor/MediaRemoteAdapter/src/adapter/seek.m in Sources */ = {isa = PBXBuildFile; fileRef = 3FDD88F1F2FC5DC3213C51FB /* Vendor/MediaRemoteAdapter/src/adapter/seek.m */; };
+		090F732017642D89449987B9 /* MediaRemoteAdapter.framework in Embed System Playback Adapter */ = {isa = PBXBuildFile; fileRef = DA6AF26932C164389E821644 /* MediaRemoteAdapter.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		102C45C1DE2D62B7900CB181 /* NativeHost/main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79816C0D6B9BC1B59F46BE79 /* NativeHost/main.swift */; };
+		23A6CF45B1417A7AB8CC898F /* Vendor/MediaRemoteAdapter/src/adapter/test.m in Sources */ = {isa = PBXBuildFile; fileRef = 35D865CAF3AA725F85AF2C9D /* Vendor/MediaRemoteAdapter/src/adapter/test.m */; };
+		279AF0870C9F2F02769BF0A9 /* Vendor/MediaRemoteAdapter/src/private/MediaRemote.m in Sources */ = {isa = PBXBuildFile; fileRef = B955CDECC2FD4CC2CBA449E2 /* Vendor/MediaRemoteAdapter/src/private/MediaRemote.m */; };
+		289416DE4A2BAC5BAC8038F7 /* Shared/NativeMusicWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 255275359FAB5BB1AF2FC86D /* Shared/NativeMusicWidget.swift */; };
+		35053FE3AF734BD59A69E697 /* Vendor/MediaRemoteAdapter/src/adapter/repeat.m in Sources */ = {isa = PBXBuildFile; fileRef = 7D6C4159AF13DE7B46C13F80 /* Vendor/MediaRemoteAdapter/src/adapter/repeat.m */; };
+		3BD7BCCFE9FDF96988801C8A /* Vendor/MediaRemoteAdapter/src/adapter/shuffle.m in Sources */ = {isa = PBXBuildFile; fileRef = 5768925B9C4083F67EC6A132 /* Vendor/MediaRemoteAdapter/src/adapter/shuffle.m */; };
 		3F4468A05920668A4AAD526F /* BrowserExtension/NochBrowserExtension in Resources */ = {isa = PBXBuildFile; fileRef = 506B0666A3C86F1549AF1732 /* BrowserExtension/NochBrowserExtension */; };
+		41F06431B225FDC8DEC22100 /* NochWidget/NochMusicWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6256BFE348F40208BCD72C87 /* NochWidget/NochMusicWidget.swift */; };
+		46E4BB9D1DBED078CEDD133A /* Vendor/MediaRemoteAdapter/src/adapter/keys.m in Sources */ = {isa = PBXBuildFile; fileRef = CD12AB2AC62E9369A49961A4 /* Vendor/MediaRemoteAdapter/src/adapter/keys.m */; };
+		4DB2004D48C514313627F2DD /* Vendor/MediaRemoteAdapter/src/adapter/globals.m in Sources */ = {isa = PBXBuildFile; fileRef = EDF0FDDEC9236351656E2CDE /* Vendor/MediaRemoteAdapter/src/adapter/globals.m */; };
+		56B4F0A5ED12E73A9263A6E4 /* Vendor/MediaRemoteAdapter/src/utility/Debounce.m in Sources */ = {isa = PBXBuildFile; fileRef = DA21233DEBA33F6E9CA66E2A /* Vendor/MediaRemoteAdapter/src/utility/Debounce.m */; };
+		5A2BC2D33F09BC9D4F934DBE /* Vendor/MediaRemoteAdapter/LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = EDF9FC842C075A30C7E2CB8D /* Vendor/MediaRemoteAdapter/LICENSE */; };
+		693BB1A42F4944C0A4D14D60 /* Vendor/MediaRemoteAdapter/src/adapter/now_playing.m in Sources */ = {isa = PBXBuildFile; fileRef = A074A192D0DD13A982269D23 /* Vendor/MediaRemoteAdapter/src/adapter/now_playing.m */; };
+		8FEB5E553EE2327C07CD2399 /* Vendor/MediaRemoteAdapter/src/adapter/get.m in Sources */ = {isa = PBXBuildFile; fileRef = 29FBB6B8EF632973F1246FCE /* Vendor/MediaRemoteAdapter/src/adapter/get.m */; };
+		9B2701FBDC58EB53480C746C /* Vendor/MediaRemoteAdapter/src/adapter/send.m in Sources */ = {isa = PBXBuildFile; fileRef = 1645DD8CF86B3B1D3D4C72BB /* Vendor/MediaRemoteAdapter/src/adapter/send.m */; };
+		9D74EBA7F54E6FB303BD632F /* Vendor/MediaRemoteAdapter/src/adapter/env.m in Sources */ = {isa = PBXBuildFile; fileRef = D3C7F5AE6C003AE7E613079E /* Vendor/MediaRemoteAdapter/src/adapter/env.m */; };
+		A3007FBD3E5E4B736EB0988B /* Vendor/MediaRemoteAdapter/src/utility/helpers.m in Sources */ = {isa = PBXBuildFile; fileRef = D4CF4D1F08C63404088DD9A0 /* Vendor/MediaRemoteAdapter/src/utility/helpers.m */; };
+		B46A14DA28A89B5C85914533 /* Vendor/MediaRemoteAdapter/src/adapter/speed.m in Sources */ = {isa = PBXBuildFile; fileRef = B7E124C23D0AF4757CC47008 /* Vendor/MediaRemoteAdapter/src/adapter/speed.m */; };
+		B93AF6EB442CD2CCE04F61A9 /* Vendor/MediaRemoteAdapter/bin/mediaremote-adapter.pl in Resources */ = {isa = PBXBuildFile; fileRef = E538ADCAFDBB1C8CC6439464 /* Vendor/MediaRemoteAdapter/bin/mediaremote-adapter.pl */; };
+		BA2B2230D8775DB75B7334D2 /* Vendor/MediaRemoteAdapter/src/adapter/stream.m in Sources */ = {isa = PBXBuildFile; fileRef = 049223DBB284B201AD8CF30B /* Vendor/MediaRemoteAdapter/src/adapter/stream.m */; };
+		D2EA4948445FB04FA179EE5E /* NochWidget.appex in Embed Native Widget */ = {isa = PBXBuildFile; fileRef = 612F3E333FFFE5F789481EF3 /* NochWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		DDE72814D5A0523A4791B5DC /* Vendor/MediaRemoteAdapter/src/adapter/commands.m in Sources */ = {isa = PBXBuildFile; fileRef = BA5675C185E8F7C4D2CA845B /* Vendor/MediaRemoteAdapter/src/adapter/commands.m */; };
+		FF86BC7815D93ECADFF0D035 /* Shared/NativeMusicWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 255275359FAB5BB1AF2FC86D /* Shared/NativeMusicWidget.swift */; };
 		FFC5BF6A5E3622F366591A6A /* nochy-host in Embed Browser Helper */ = {isa = PBXBuildFile; fileRef = 80E9849D0AEC2D6FD4ACB907 /* nochy-host */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-B93AF6EB442CD2CCE04F61A9 = {isa = PBXBuildFile; fileRef = E538ADCAFDBB1C8CC6439464; };
-5A2BC2D33F09BC9D4F934DBE = {isa = PBXBuildFile; fileRef = EDF9FC842C075A30C7E2CB8D; };
-DDE72814D5A0523A4791B5DC = {isa = PBXBuildFile; fileRef = BA5675C185E8F7C4D2CA845B; };
-9D74EBA7F54E6FB303BD632F = {isa = PBXBuildFile; fileRef = D3C7F5AE6C003AE7E613079E; };
-8FEB5E553EE2327C07CD2399 = {isa = PBXBuildFile; fileRef = 29FBB6B8EF632973F1246FCE; };
-4DB2004D48C514313627F2DD = {isa = PBXBuildFile; fileRef = EDF0FDDEC9236351656E2CDE; };
-46E4BB9D1DBED078CEDD133A = {isa = PBXBuildFile; fileRef = CD12AB2AC62E9369A49961A4; };
-693BB1A42F4944C0A4D14D60 = {isa = PBXBuildFile; fileRef = A074A192D0DD13A982269D23; };
-35053FE3AF734BD59A69E697 = {isa = PBXBuildFile; fileRef = 7D6C4159AF13DE7B46C13F80; };
-08B04D4D9B1DC3396E77A446 = {isa = PBXBuildFile; fileRef = 3FDD88F1F2FC5DC3213C51FB; };
-9B2701FBDC58EB53480C746C = {isa = PBXBuildFile; fileRef = 1645DD8CF86B3B1D3D4C72BB; };
-3BD7BCCFE9FDF96988801C8A = {isa = PBXBuildFile; fileRef = 5768925B9C4083F67EC6A132; };
-B46A14DA28A89B5C85914533 = {isa = PBXBuildFile; fileRef = B7E124C23D0AF4757CC47008; };
-BA2B2230D8775DB75B7334D2 = {isa = PBXBuildFile; fileRef = 049223DBB284B201AD8CF30B; };
-23A6CF45B1417A7AB8CC898F = {isa = PBXBuildFile; fileRef = 35D865CAF3AA725F85AF2C9D; };
-279AF0870C9F2F02769BF0A9 = {isa = PBXBuildFile; fileRef = B955CDECC2FD4CC2CBA449E2; };
-56B4F0A5ED12E73A9263A6E4 = {isa = PBXBuildFile; fileRef = DA21233DEBA33F6E9CA66E2A; };
-A3007FBD3E5E4B736EB0988B = {isa = PBXBuildFile; fileRef = D4CF4D1F08C63404088DD9A0; };
-090F732017642D89449987B9 = {isa = PBXBuildFile; fileRef = DA6AF26932C164389E821644; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -39,10 +43,32 @@ A3007FBD3E5E4B736EB0988B = {isa = PBXBuildFile; fileRef = D4CF4D1F08C63404088DD9
 			remoteGlobalIDString = F4156873D9664854C33F9C9B;
 			remoteInfo = "nochy-host";
 		};
-7304359F6CD5E93376293678 = {isa = PBXContainerItemProxy; containerPortal = C181CB3130D01816004A9692; proxyType = 1; remoteGlobalIDString = 09AE826351C562850782C4EA; remoteInfo = MediaRemoteAdapter; };
+		7304359F6CD5E93376293678 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C181CB3130D01816004A9692 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 09AE826351C562850782C4EA;
+			remoteInfo = MediaRemoteAdapter;
+		};
+		C421D0785BB6D81AE9482E1E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C181CB3130D01816004A9692 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F1503E17D5E304B3CD64A8ED;
+			remoteInfo = NochWidget;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		54583DA4DDCB8AD760DD33FB /* Embed Native Widget */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				D2EA4948445FB04FA179EE5E /* NochWidget.appex in Embed Native Widget */,
+			);
+			name = "Embed Native Widget";
+		};
 		57137AFE3E9482581A71184F /* Embed Browser Helper */ = {
 			isa = PBXCopyFilesBuildPhase;
 			dstPath = Contents/Helpers;
@@ -52,33 +78,44 @@ A3007FBD3E5E4B736EB0988B = {isa = PBXBuildFile; fileRef = D4CF4D1F08C63404088DD9
 			);
 			name = "Embed Browser Helper";
 		};
-918CFABC7950896F94C7C970 = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 10; files = (090F732017642D89449987B9, ); name = "Embed System Playback Adapter"; runOnlyForDeploymentPostprocessing = 0; };
+		918CFABC7950896F94C7C970 /* Embed System Playback Adapter */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = Frameworks;
+			files = (
+				090F732017642D89449987B9 /* MediaRemoteAdapter.framework in Embed System Playback Adapter */,
+			);
+			name = "Embed System Playback Adapter";
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		049223DBB284B201AD8CF30B /* Vendor/MediaRemoteAdapter/src/adapter/stream.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/stream.m; sourceTree = SOURCE_ROOT; };
+		1645DD8CF86B3B1D3D4C72BB /* Vendor/MediaRemoteAdapter/src/adapter/send.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/send.m; sourceTree = SOURCE_ROOT; };
+		255275359FAB5BB1AF2FC86D /* Shared/NativeMusicWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/NativeMusicWidget.swift; sourceTree = SOURCE_ROOT; };
+		29FBB6B8EF632973F1246FCE /* Vendor/MediaRemoteAdapter/src/adapter/get.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/get.m; sourceTree = SOURCE_ROOT; };
+		35D865CAF3AA725F85AF2C9D /* Vendor/MediaRemoteAdapter/src/adapter/test.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/test.m; sourceTree = SOURCE_ROOT; };
+		3FDD88F1F2FC5DC3213C51FB /* Vendor/MediaRemoteAdapter/src/adapter/seek.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/seek.m; sourceTree = SOURCE_ROOT; };
 		506B0666A3C86F1549AF1732 /* BrowserExtension/NochBrowserExtension */ = {isa = PBXFileReference; lastKnownFileType = folder; path = BrowserExtension/NochBrowserExtension; sourceTree = SOURCE_ROOT; };
+		5768925B9C4083F67EC6A132 /* Vendor/MediaRemoteAdapter/src/adapter/shuffle.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/shuffle.m; sourceTree = SOURCE_ROOT; };
+		612F3E333FFFE5F789481EF3 /* NochWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; path = NochWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		6256BFE348F40208BCD72C87 /* NochWidget/NochMusicWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NochWidget/NochMusicWidget.swift; sourceTree = SOURCE_ROOT; };
 		79816C0D6B9BC1B59F46BE79 /* NativeHost/main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeHost/main.swift; sourceTree = SOURCE_ROOT; };
+		7D6C4159AF13DE7B46C13F80 /* Vendor/MediaRemoteAdapter/src/adapter/repeat.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/repeat.m; sourceTree = SOURCE_ROOT; };
 		80E9849D0AEC2D6FD4ACB907 /* nochy-host */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; path = "nochy-host"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A074A192D0DD13A982269D23 /* Vendor/MediaRemoteAdapter/src/adapter/now_playing.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/now_playing.m; sourceTree = SOURCE_ROOT; };
+		B7E124C23D0AF4757CC47008 /* Vendor/MediaRemoteAdapter/src/adapter/speed.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/speed.m; sourceTree = SOURCE_ROOT; };
+		B955CDECC2FD4CC2CBA449E2 /* Vendor/MediaRemoteAdapter/src/private/MediaRemote.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/private/MediaRemote.m; sourceTree = SOURCE_ROOT; };
+		BA5675C185E8F7C4D2CA845B /* Vendor/MediaRemoteAdapter/src/adapter/commands.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/commands.m; sourceTree = SOURCE_ROOT; };
 		C181CB3930D01816004A9692 /* Noch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Noch.app; sourceTree = BUILT_PRODUCTS_DIR; };
-E538ADCAFDBB1C8CC6439464 = {isa = PBXFileReference; lastKnownFileType = text.script.perl; path = Vendor/MediaRemoteAdapter/bin/mediaremote-adapter.pl; sourceTree = SOURCE_ROOT; };
-EDF9FC842C075A30C7E2CB8D = {isa = PBXFileReference; lastKnownFileType = text; path = Vendor/MediaRemoteAdapter/LICENSE; sourceTree = SOURCE_ROOT; };
-BA5675C185E8F7C4D2CA845B = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/commands.m; sourceTree = SOURCE_ROOT; };
-D3C7F5AE6C003AE7E613079E = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/env.m; sourceTree = SOURCE_ROOT; };
-29FBB6B8EF632973F1246FCE = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/get.m; sourceTree = SOURCE_ROOT; };
-EDF0FDDEC9236351656E2CDE = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/globals.m; sourceTree = SOURCE_ROOT; };
-CD12AB2AC62E9369A49961A4 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/keys.m; sourceTree = SOURCE_ROOT; };
-A074A192D0DD13A982269D23 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/now_playing.m; sourceTree = SOURCE_ROOT; };
-7D6C4159AF13DE7B46C13F80 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/repeat.m; sourceTree = SOURCE_ROOT; };
-3FDD88F1F2FC5DC3213C51FB = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/seek.m; sourceTree = SOURCE_ROOT; };
-1645DD8CF86B3B1D3D4C72BB = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/send.m; sourceTree = SOURCE_ROOT; };
-5768925B9C4083F67EC6A132 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/shuffle.m; sourceTree = SOURCE_ROOT; };
-B7E124C23D0AF4757CC47008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/speed.m; sourceTree = SOURCE_ROOT; };
-049223DBB284B201AD8CF30B = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/stream.m; sourceTree = SOURCE_ROOT; };
-35D865CAF3AA725F85AF2C9D = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/test.m; sourceTree = SOURCE_ROOT; };
-B955CDECC2FD4CC2CBA449E2 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/private/MediaRemote.m; sourceTree = SOURCE_ROOT; };
-DA21233DEBA33F6E9CA66E2A = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/utility/Debounce.m; sourceTree = SOURCE_ROOT; };
-D4CF4D1F08C63404088DD9A0 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/utility/helpers.m; sourceTree = SOURCE_ROOT; };
-DA6AF26932C164389E821644 = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = MediaRemoteAdapter.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		CD12AB2AC62E9369A49961A4 /* Vendor/MediaRemoteAdapter/src/adapter/keys.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/keys.m; sourceTree = SOURCE_ROOT; };
+		D3C7F5AE6C003AE7E613079E /* Vendor/MediaRemoteAdapter/src/adapter/env.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/env.m; sourceTree = SOURCE_ROOT; };
+		D4CF4D1F08C63404088DD9A0 /* Vendor/MediaRemoteAdapter/src/utility/helpers.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/utility/helpers.m; sourceTree = SOURCE_ROOT; };
+		DA21233DEBA33F6E9CA66E2A /* Vendor/MediaRemoteAdapter/src/utility/Debounce.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/utility/Debounce.m; sourceTree = SOURCE_ROOT; };
+		DA6AF26932C164389E821644 /* MediaRemoteAdapter.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = MediaRemoteAdapter.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		E538ADCAFDBB1C8CC6439464 /* Vendor/MediaRemoteAdapter/bin/mediaremote-adapter.pl */ = {isa = PBXFileReference; lastKnownFileType = text.script.perl; path = "Vendor/MediaRemoteAdapter/bin/mediaremote-adapter.pl"; sourceTree = SOURCE_ROOT; };
+		EDF0FDDEC9236351656E2CDE /* Vendor/MediaRemoteAdapter/src/adapter/globals.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/globals.m; sourceTree = SOURCE_ROOT; };
+		EDF9FC842C075A30C7E2CB8D /* Vendor/MediaRemoteAdapter/LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = Vendor/MediaRemoteAdapter/LICENSE; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -100,20 +137,54 @@ DA6AF26932C164389E821644 = {isa = PBXFileReference; explicitFileType = wrapper.f
 			files = (
 			);
 		};
-D82B6BB08EBBAB13FDD2AA9C = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		D82B6BB08EBBAB13FDD2AA9C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		E76DFB1C224E2EBF936C216C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		0FD1A66295B95B7A23CD41B3 /* MediaRemote Adapter Sources */ = {
+			isa = PBXGroup;
+			children = (
+				BA5675C185E8F7C4D2CA845B /* Vendor/MediaRemoteAdapter/src/adapter/commands.m */,
+				D3C7F5AE6C003AE7E613079E /* Vendor/MediaRemoteAdapter/src/adapter/env.m */,
+				29FBB6B8EF632973F1246FCE /* Vendor/MediaRemoteAdapter/src/adapter/get.m */,
+				EDF0FDDEC9236351656E2CDE /* Vendor/MediaRemoteAdapter/src/adapter/globals.m */,
+				CD12AB2AC62E9369A49961A4 /* Vendor/MediaRemoteAdapter/src/adapter/keys.m */,
+				A074A192D0DD13A982269D23 /* Vendor/MediaRemoteAdapter/src/adapter/now_playing.m */,
+				7D6C4159AF13DE7B46C13F80 /* Vendor/MediaRemoteAdapter/src/adapter/repeat.m */,
+				3FDD88F1F2FC5DC3213C51FB /* Vendor/MediaRemoteAdapter/src/adapter/seek.m */,
+				1645DD8CF86B3B1D3D4C72BB /* Vendor/MediaRemoteAdapter/src/adapter/send.m */,
+				5768925B9C4083F67EC6A132 /* Vendor/MediaRemoteAdapter/src/adapter/shuffle.m */,
+				B7E124C23D0AF4757CC47008 /* Vendor/MediaRemoteAdapter/src/adapter/speed.m */,
+				049223DBB284B201AD8CF30B /* Vendor/MediaRemoteAdapter/src/adapter/stream.m */,
+				35D865CAF3AA725F85AF2C9D /* Vendor/MediaRemoteAdapter/src/adapter/test.m */,
+				B955CDECC2FD4CC2CBA449E2 /* Vendor/MediaRemoteAdapter/src/private/MediaRemote.m */,
+				DA21233DEBA33F6E9CA66E2A /* Vendor/MediaRemoteAdapter/src/utility/Debounce.m */,
+				D4CF4D1F08C63404088DD9A0 /* Vendor/MediaRemoteAdapter/src/utility/helpers.m */,
+			);
+			name = "MediaRemote Adapter Sources";
+			sourceTree = "<group>";
+		};
 		C181CB3030D01816004A9692 = {
 			isa = PBXGroup;
 			children = (
 				C181CB3B30D01816004A9692 /* Noch */,
-0FD1A66295B95B7A23CD41B3,
-EDF9FC842C075A30C7E2CB8D,
-E538ADCAFDBB1C8CC6439464,
+				0FD1A66295B95B7A23CD41B3 /* MediaRemote Adapter Sources */,
+				EDF9FC842C075A30C7E2CB8D /* Vendor/MediaRemoteAdapter/LICENSE */,
+				E538ADCAFDBB1C8CC6439464 /* Vendor/MediaRemoteAdapter/bin/mediaremote-adapter.pl */,
 				506B0666A3C86F1549AF1732 /* BrowserExtension/NochBrowserExtension */,
 				79816C0D6B9BC1B59F46BE79 /* NativeHost/main.swift */,
 				C181CB3A30D01816004A9692 /* Products */,
+				255275359FAB5BB1AF2FC86D /* Shared/NativeMusicWidget.swift */,
+				6256BFE348F40208BCD72C87 /* NochWidget/NochMusicWidget.swift */,
 			);
 			sourceTree = "<group>";
 		};
@@ -121,16 +192,30 @@ E538ADCAFDBB1C8CC6439464,
 			isa = PBXGroup;
 			children = (
 				C181CB3930D01816004A9692 /* Noch.app */,
-DA6AF26932C164389E821644,
+				DA6AF26932C164389E821644 /* MediaRemoteAdapter.framework */,
 				80E9849D0AEC2D6FD4ACB907 /* nochy-host */,
+				612F3E333FFFE5F789481EF3 /* NochWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-0FD1A66295B95B7A23CD41B3 = {isa = PBXGroup; children = (BA5675C185E8F7C4D2CA845B, D3C7F5AE6C003AE7E613079E, 29FBB6B8EF632973F1246FCE, EDF0FDDEC9236351656E2CDE, CD12AB2AC62E9369A49961A4, A074A192D0DD13A982269D23, 7D6C4159AF13DE7B46C13F80, 3FDD88F1F2FC5DC3213C51FB, 1645DD8CF86B3B1D3D4C72BB, 5768925B9C4083F67EC6A132, B7E124C23D0AF4757CC47008, 049223DBB284B201AD8CF30B, 35D865CAF3AA725F85AF2C9D, B955CDECC2FD4CC2CBA449E2, DA21233DEBA33F6E9CA66E2A, D4CF4D1F08C63404088DD9A0, ); name = "MediaRemote Adapter Sources"; sourceTree = "<group>"; };
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		09AE826351C562850782C4EA /* MediaRemoteAdapter */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CF7830D7C50485E3C33ADB53 /* Build configuration list for PBXNativeTarget "MediaRemoteAdapter" */;
+			buildPhases = (
+				91F0EA9743C1CDEAD6F12FDC /* Sources */,
+				D82B6BB08EBBAB13FDD2AA9C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			name = MediaRemoteAdapter;
+			productName = MediaRemoteAdapter;
+			productReference = DA6AF26932C164389E821644 /* MediaRemoteAdapter.framework */;
+			productType = "com.apple.product-type.framework";
+		};
 		C181CB3830D01816004A9692 /* Noch */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = C181CB4430D01818004A9692 /* Build configuration list for PBXNativeTarget "Noch" */;
@@ -138,14 +223,16 @@ DA6AF26932C164389E821644,
 				C181CB3530D01816004A9692 /* Sources */,
 				C181CB3630D01816004A9692 /* Frameworks */,
 				C181CB3730D01816004A9692 /* Resources */,
-918CFABC7950896F94C7C970,
+				918CFABC7950896F94C7C970 /* Embed System Playback Adapter */,
 				57137AFE3E9482581A71184F /* Embed Browser Helper */,
+				54583DA4DDCB8AD760DD33FB /* Embed Native Widget */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-                66AB8711A89891DD17C58BAE,
+				66AB8711A89891DD17C58BAE /* PBXTargetDependency */,
 				9A43059D1DEDC426C9AE9DC1 /* PBXTargetDependency */,
+				7FB80B27FF7F24D2E2997B9D /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				C181CB3B30D01816004A9692 /* Noch */,
@@ -154,6 +241,20 @@ DA6AF26932C164389E821644,
 			productName = Noch;
 			productReference = C181CB3930D01816004A9692 /* Noch.app */;
 			productType = "com.apple.product-type.application";
+		};
+		F1503E17D5E304B3CD64A8ED /* NochWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3CE2EB783F747F27142560B7 /* Build configuration list for PBXNativeTarget "NochWidget" */;
+			buildPhases = (
+				746415002A35067873F5938F /* Sources */,
+				E76DFB1C224E2EBF936C216C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			name = NochWidget;
+			productName = NochWidget;
+			productReference = 612F3E333FFFE5F789481EF3 /* NochWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 		F4156873D9664854C33F9C9B /* nochy-host */ = {
 			isa = PBXNativeTarget;
@@ -169,10 +270,6 @@ DA6AF26932C164389E821644,
 			productReference = 80E9849D0AEC2D6FD4ACB907 /* nochy-host */;
 			productType = "com.apple.product-type.tool";
 		};
-09AE826351C562850782C4EA = {isa = PBXNativeTarget; buildConfigurationList = CF7830D7C50485E3C33ADB53;
-    buildPhases = (91F0EA9743C1CDEAD6F12FDC, D82B6BB08EBBAB13FDD2AA9C, ); buildRules = (); dependencies = ();
-    name = MediaRemoteAdapter; productName = MediaRemoteAdapter; productReference = DA6AF26932C164389E821644; productType = "com.apple.product-type.framework";
-};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -203,8 +300,9 @@ DA6AF26932C164389E821644,
 			projectRoot = "";
 			targets = (
 				C181CB3830D01816004A9692 /* Noch */,
-09AE826351C562850782C4EA,
+				09AE826351C562850782C4EA /* MediaRemoteAdapter */,
 				F4156873D9664854C33F9C9B /* nochy-host */,
+				F1503E17D5E304B3CD64A8ED /* NochWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -213,14 +311,42 @@ DA6AF26932C164389E821644,
 		C181CB3730D01816004A9692 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
-5A2BC2D33F09BC9D4F934DBE,
-B93AF6EB442CD2CCE04F61A9,
+				5A2BC2D33F09BC9D4F934DBE /* Vendor/MediaRemoteAdapter/LICENSE in Resources */,
+				B93AF6EB442CD2CCE04F61A9 /* Vendor/MediaRemoteAdapter/bin/mediaremote-adapter.pl in Resources */,
 				3F4468A05920668A4AAD526F /* BrowserExtension/NochBrowserExtension in Resources */,
 			);
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		746415002A35067873F5938F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				FF86BC7815D93ECADFF0D035 /* Shared/NativeMusicWidget.swift in Sources */,
+				41F06431B225FDC8DEC22100 /* NochWidget/NochMusicWidget.swift in Sources */,
+			);
+		};
+		91F0EA9743C1CDEAD6F12FDC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				DDE72814D5A0523A4791B5DC /* Vendor/MediaRemoteAdapter/src/adapter/commands.m in Sources */,
+				9D74EBA7F54E6FB303BD632F /* Vendor/MediaRemoteAdapter/src/adapter/env.m in Sources */,
+				8FEB5E553EE2327C07CD2399 /* Vendor/MediaRemoteAdapter/src/adapter/get.m in Sources */,
+				4DB2004D48C514313627F2DD /* Vendor/MediaRemoteAdapter/src/adapter/globals.m in Sources */,
+				46E4BB9D1DBED078CEDD133A /* Vendor/MediaRemoteAdapter/src/adapter/keys.m in Sources */,
+				693BB1A42F4944C0A4D14D60 /* Vendor/MediaRemoteAdapter/src/adapter/now_playing.m in Sources */,
+				35053FE3AF734BD59A69E697 /* Vendor/MediaRemoteAdapter/src/adapter/repeat.m in Sources */,
+				08B04D4D9B1DC3396E77A446 /* Vendor/MediaRemoteAdapter/src/adapter/seek.m in Sources */,
+				9B2701FBDC58EB53480C746C /* Vendor/MediaRemoteAdapter/src/adapter/send.m in Sources */,
+				3BD7BCCFE9FDF96988801C8A /* Vendor/MediaRemoteAdapter/src/adapter/shuffle.m in Sources */,
+				B46A14DA28A89B5C85914533 /* Vendor/MediaRemoteAdapter/src/adapter/speed.m in Sources */,
+				BA2B2230D8775DB75B7334D2 /* Vendor/MediaRemoteAdapter/src/adapter/stream.m in Sources */,
+				23A6CF45B1417A7AB8CC898F /* Vendor/MediaRemoteAdapter/src/adapter/test.m in Sources */,
+				279AF0870C9F2F02769BF0A9 /* Vendor/MediaRemoteAdapter/src/private/MediaRemote.m in Sources */,
+				56B4F0A5ED12E73A9263A6E4 /* Vendor/MediaRemoteAdapter/src/utility/Debounce.m in Sources */,
+				A3007FBD3E5E4B736EB0988B /* Vendor/MediaRemoteAdapter/src/utility/helpers.m in Sources */,
+			);
+		};
 		B00324FAAA33A196C404A704 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
@@ -230,21 +356,56 @@ B93AF6EB442CD2CCE04F61A9,
 		C181CB3530D01816004A9692 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				289416DE4A2BAC5BAC8038F7 /* Shared/NativeMusicWidget.swift in Sources */,
 			);
 		};
-91F0EA9743C1CDEAD6F12FDC = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (DDE72814D5A0523A4791B5DC, 9D74EBA7F54E6FB303BD632F, 8FEB5E553EE2327C07CD2399, 4DB2004D48C514313627F2DD, 46E4BB9D1DBED078CEDD133A, 693BB1A42F4944C0A4D14D60, 35053FE3AF734BD59A69E697, 08B04D4D9B1DC3396E77A446, 9B2701FBDC58EB53480C746C, 3BD7BCCFE9FDF96988801C8A, B46A14DA28A89B5C85914533, BA2B2230D8775DB75B7334D2, 23A6CF45B1417A7AB8CC898F, 279AF0870C9F2F02769BF0A9, 56B4F0A5ED12E73A9263A6E4, A3007FBD3E5E4B736EB0988B, ); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		66AB8711A89891DD17C58BAE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 09AE826351C562850782C4EA /* MediaRemoteAdapter */;
+			targetProxy = 7304359F6CD5E93376293678 /* PBXContainerItemProxy */;
+		};
+		7FB80B27FF7F24D2E2997B9D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F1503E17D5E304B3CD64A8ED /* NochWidget */;
+			targetProxy = C421D0785BB6D81AE9482E1E /* PBXContainerItemProxy */;
+		};
 		9A43059D1DEDC426C9AE9DC1 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = F4156873D9664854C33F9C9B /* nochy-host */;
 			targetProxy = 471CC43DCA964E28C3456BCD /* PBXContainerItemProxy */;
 		};
-66AB8711A89891DD17C58BAE = {isa = PBXTargetDependency; target = 09AE826351C562850782C4EA; targetProxy = 7304359F6CD5E93376293678; };
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		3254167A0ED983221A149209 /* Debug configuration for PBXNativeTarget "NochWidget" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = WidgetSupport/Widget.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 232C7N3DDY;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = WidgetSupport/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.Noch.Widget;
+				PRODUCT_NAME = NochWidget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
 		651B341DBAED7B144EA88F72 /* Release configuration for PBXNativeTarget "nochy-host" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -255,6 +416,102 @@ B93AF6EB442CD2CCE04F61A9,
 				MACOSX_DEPLOYMENT_TARGET = 15.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.Noch.bridge;
 				PRODUCT_NAME = "nochy-host";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		6A57C77564B80F78818F4346 /* Release configuration for PBXNativeTarget "MediaRemoteAdapter" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Vendor/MediaRemoteAdapter/include",
+					"$(SRCROOT)/Vendor/MediaRemoteAdapter/src",
+				);
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.4;
+				MARKETING_VERSION = 0.1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					Foundation,
+					"-framework",
+					AppKit,
+					"-framework",
+					UniformTypeIdentifiers,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.Noch.MediaRemoteAdapter;
+				PRODUCT_NAME = MediaRemoteAdapter;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		761E071FB15E73F33EE4B10B /* Debug configuration for PBXNativeTarget "MediaRemoteAdapter" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Vendor/MediaRemoteAdapter/include",
+					"$(SRCROOT)/Vendor/MediaRemoteAdapter/src",
+				);
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.4;
+				MARKETING_VERSION = 0.1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					Foundation,
+					"-framework",
+					AppKit,
+					"-framework",
+					UniformTypeIdentifiers,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.Noch.MediaRemoteAdapter;
+				PRODUCT_NAME = MediaRemoteAdapter;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		B97E9A323A694867E6AB8247 /* Release configuration for PBXNativeTarget "NochWidget" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = WidgetSupport/Widget.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 232C7N3DDY;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = WidgetSupport/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.Noch.Widget;
+				PRODUCT_NAME = NochWidget;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 				SWIFT_VERSION = 5.0;
@@ -387,10 +644,11 @@ B93AF6EB442CD2CCE04F61A9,
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Noch/Noch.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 232C7N3DDY;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
@@ -402,6 +660,7 @@ B93AF6EB442CD2CCE04F61A9,
 				INFOPLIST_KEY_CFBundleDisplayName = Noch;
 				INFOPLIST_KEY_LSUIElement = NO;
 				INFOPLIST_KEY_NSAppleEventsUsageDescription = "Noch reads the current song and controls playback in music apps you connect.";
+				INFOPLIST_KEY_NSAudioCaptureUsageDescription = "Noch analyzes system playback locally to animate music bars. Audio is never saved or sent anywhere.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -426,10 +685,11 @@ B93AF6EB442CD2CCE04F61A9,
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Noch/Noch.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 232C7N3DDY;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
@@ -441,6 +701,7 @@ B93AF6EB442CD2CCE04F61A9,
 				INFOPLIST_KEY_CFBundleDisplayName = Noch;
 				INFOPLIST_KEY_LSUIElement = NO;
 				INFOPLIST_KEY_NSAppleEventsUsageDescription = "Noch reads the current song and controls playback in music apps you connect.";
+				INFOPLIST_KEY_NSAudioCaptureUsageDescription = "Noch analyzes system playback locally to animate music bars. Audio is never saved or sent anywhere.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -475,29 +736,17 @@ B93AF6EB442CD2CCE04F61A9,
 			};
 			name = Debug;
 		};
-761E071FB15E73F33EE4B10B = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
-    CLANG_ENABLE_OBJC_ARC = YES; CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = "";
-    CURRENT_PROJECT_VERSION = 1; DYLIB_COMPATIBILITY_VERSION = 1; DYLIB_CURRENT_VERSION = 1;
-    ENABLE_HARDENED_RUNTIME = YES; GENERATE_INFOPLIST_FILE = YES; GCC_SYMBOLS_PRIVATE_EXTERN = NO;
-    HEADER_SEARCH_PATHS = ("$(SRCROOT)/Vendor/MediaRemoteAdapter/include", "$(SRCROOT)/Vendor/MediaRemoteAdapter/src", );
-    INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks"; MACOSX_DEPLOYMENT_TARGET = 15.4;
-    MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = com.Noch.MediaRemoteAdapter;
-    PRODUCT_NAME = MediaRemoteAdapter; SDKROOT = macosx; SKIP_INSTALL = YES;
-    OTHER_LDFLAGS = ("$(inherited)", "-framework", Foundation, "-framework", AppKit, "-framework", UniformTypeIdentifiers, );
-}; };
-6A57C77564B80F78818F4346 = {isa = XCBuildConfiguration; name = Release; buildSettings = {
-    CLANG_ENABLE_OBJC_ARC = YES; CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = "";
-    CURRENT_PROJECT_VERSION = 1; DYLIB_COMPATIBILITY_VERSION = 1; DYLIB_CURRENT_VERSION = 1;
-    ENABLE_HARDENED_RUNTIME = YES; GENERATE_INFOPLIST_FILE = YES; GCC_SYMBOLS_PRIVATE_EXTERN = NO;
-    HEADER_SEARCH_PATHS = ("$(SRCROOT)/Vendor/MediaRemoteAdapter/include", "$(SRCROOT)/Vendor/MediaRemoteAdapter/src", );
-    INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks"; MACOSX_DEPLOYMENT_TARGET = 15.4;
-    MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = com.Noch.MediaRemoteAdapter;
-    PRODUCT_NAME = MediaRemoteAdapter; SDKROOT = macosx; SKIP_INSTALL = YES;
-    OTHER_LDFLAGS = ("$(inherited)", "-framework", Foundation, "-framework", AppKit, "-framework", UniformTypeIdentifiers, );
-}; };
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		3CE2EB783F747F27142560B7 /* Build configuration list for PBXNativeTarget "NochWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3254167A0ED983221A149209 /* Debug configuration for PBXNativeTarget "NochWidget" */,
+				B97E9A323A694867E6AB8247 /* Release configuration for PBXNativeTarget "NochWidget" */,
+			);
+			defaultConfigurationName = Release;
+		};
 		91874C81F9B8DD8559DE8791 /* Build configuration list for PBXNativeTarget "nochy-host" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -522,7 +771,14 @@ B93AF6EB442CD2CCE04F61A9,
 			);
 			defaultConfigurationName = Release;
 		};
-CF7830D7C50485E3C33ADB53 = {isa = XCConfigurationList; buildConfigurations = (761E071FB15E73F33EE4B10B, 6A57C77564B80F78818F4346, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		CF7830D7C50485E3C33ADB53 /* Build configuration list for PBXNativeTarget "MediaRemoteAdapter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				761E071FB15E73F33EE4B10B /* Debug configuration for PBXNativeTarget "MediaRemoteAdapter" */,
+				6A57C77564B80F78818F4346 /* Release configuration for PBXNativeTarget "MediaRemoteAdapter" */,
+			);
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 	};
 	rootObject = C181CB3130D01816004A9692 /* Project object */;
