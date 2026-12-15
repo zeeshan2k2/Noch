@@ -13,8 +13,40 @@ final class AudioReactiveMeter {
     private var enabled = false
     private var startedAt: TimeInterval = 0
     private var outputID = AudioObjectID(kAudioObjectUnknown)
+    private var retryWhenActive = false
+    private var activationObserver: NSObjectProtocol?
+
+    private init() {
+        activationObserver = NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self, self.retryWhenActive else { return }
+                self.retryWhenActive = false
+                self.retry(playing: self.playing)
+            }
+        }
+    }
+    private var playing = false
+    /// Starting a tap requests macOS's system-audio consent on first use.
+    /// This also works while playback is paused, without using a microphone.
+    func requestAccess() {
+        if playing { retry(playing: true); return }
+        let probe = OutputAudioTap()
+        do {
+            try probe.start()
+            status = "Audio access requested. Play a song to start the reactive bars."
+        } catch { status = error.localizedDescription }
+        probe.stop()
+    }
+    func openPermissions() {
+        retryWhenActive = true
+        let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AudioCapture")!
+        if !NSWorkspace.shared.open(url) {
+            _ = NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy")!)
+        }
+    }
 
     func configure(enabled: Bool, playing: Bool) {
+        self.playing = playing
         if self.enabled != enabled { attempted = false }
         self.enabled = enabled
         guard enabled && playing && !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion else {

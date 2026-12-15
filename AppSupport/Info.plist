@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+    <key>NochAppGroupIdentifier</key><string>$(DEVELOPMENT_TEAM).com.Noch.shared</string>
+    <key>NSAudioCaptureUsageDescription</key>
+    <string>Noch listens to system playback to make the music bars react to your song. Audio stays on your Mac and is never saved.</string>
+</dict></plist>

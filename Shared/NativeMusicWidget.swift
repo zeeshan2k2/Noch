@@ -1,6 +1,7 @@
 import AppKit
 import WidgetKit
 import AppIntents
+import OSLog
 
 struct MusicWidgetState: Codable {
     var date = Date()
@@ -29,9 +30,13 @@ struct MusicWidgetState: Codable {
 
 enum MusicWidgetStorage {
     static let kind = "NochMusicWidget"
-    static let group = "group.com.Noch"
+    // macOS team-prefixed groups are authorized by the signing team, without
+    // requiring separate group provisioning for the widget extension.
+    static var group: String { Bundle.main.object(forInfoDictionaryKey: "NochAppGroupIdentifier") as? String ?? "" }
+    private static let logger = Logger(subsystem: "com.Noch.widget-sharing", category: "storage")
     static var url: URL? {
-        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)?.appendingPathComponent("now-playing.json")
+        guard !group.isEmpty, !group.contains("$(") else { return nil }
+        return FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)?.appendingPathComponent("now-playing.json")
     }
     static func read() -> MusicWidgetState {
         guard let url else { return unavailable("Open Noch to check widget sharing") }
@@ -41,7 +46,11 @@ enum MusicWidgetStorage {
             let data = try handle.read(upToCount: 512_000) ?? Data()
             guard data.count < 512_000 else { return unavailable("Music data is too large. Refresh in Noch.") }
             return try JSONDecoder().decode(MusicWidgetState.self, from: data)
-        } catch { return unavailable("Open Noch and choose Refresh Widget") }
+        } catch {
+            let error = error as NSError
+            logger.error("Widget snapshot read failed: \(error.domain, privacy: .public) \(error.code, privacy: .public)")
+            return unavailable("Widget sharing error \(error.code). Open Noch.")
+        }
     }
     private static func unavailable(_ message: String) -> MusicWidgetState {
         var state = MusicWidgetState.empty
@@ -79,7 +88,7 @@ struct MusicPlaybackIntent: AudioPlaybackIntent {
             try? await Task.sleep(for: .milliseconds(100))
         }
         if let action = await NativeWidgetActions.perform { await action(command, session, track) }
-        else { MusicWidgetStorage.write(.empty) }
+        // A temporarily unavailable app handler must not erase a valid song.
         return .result()
     }
 }

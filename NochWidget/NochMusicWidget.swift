@@ -21,44 +21,130 @@ struct MusicTimeline: TimelineProvider {
 struct MusicWidgetView: View {
     let entry: MusicEntry
     @Environment(\.widgetFamily) private var family
+    private var compact: Bool { family == .systemSmall }
+    private var state: MusicWidgetState { entry.state }
+    private var hasTrack: Bool { !state.session.isEmpty }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 12) {
+        VStack(spacing: 8) {
+            HStack(spacing: compact ? 9 : 13) {
+                cover
+                    .frame(width: compact ? 44 : 60, height: compact ? 44 : 60)
+                    .clipShape(RoundedRectangle(cornerRadius: compact ? 9 : 12, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: compact ? 9 : 12).strokeBorder(.white.opacity(0.08), lineWidth: 0.5))
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(spacing: 4) {
+                        Image(systemName: hasTrack ? (state.playing ? "waveform" : "pause.fill") : "music.note")
+                        Text(hasTrack ? (state.playing ? "PLAYING" : "PAUSED") : "NOCH")
+                            .tracking(1.2)
+                    }
+                    .font(.system(size: 8, weight: .semibold))
+                    .foregroundStyle(hasTrack && state.playing ? Color.orange : Color.white.opacity(0.5))
+                    Text(state.title)
+                        .font(.system(size: compact ? 13 : 16, weight: .semibold))
+                        .lineLimit(compact ? 2 : 1)
+                        .foregroundStyle(.white)
+                    Text(state.notice ?? state.artist)
+                        .font(.system(size: compact ? 10 : 12))
+                        .foregroundStyle(.white.opacity(0.55))
+                        .lineLimit(compact ? 1 : 2)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .frame(height: 60)
+            .accessibilityElement(children: .combine)
+
+            timeline
+
+            HStack(spacing: 0) {
+                control("backward.end.fill", "Previous track", "previous")
+                Spacer(minLength: 0)
+                control(state.playing ? "pause.fill" : "play.fill", state.playing ? "Pause" : "Play", state.playing ? "pause" : "play", primary: true)
+                Spacer(minLength: 0)
+                control("forward.end.fill", "Next track", "next")
+            }
+            .padding(.horizontal, compact ? 8 : 48)
+            .frame(height: 32)
+            .buttonStyle(.plain)
+        }
+        .containerBackground(for: .widget) {
+            Color(red: 0.055, green: 0.055, blue: 0.065)
+                .overlay(alignment: .topLeading) {
+                    LinearGradient(colors: [.white.opacity(0.075), .clear], startPoint: .topLeading, endPoint: .bottomTrailing)
+                }
+                .overlay(alignment: .bottomTrailing) {
+                    RadialGradient(colors: [.orange.opacity(hasTrack ? 0.10 : 0.025), .clear], center: .bottomTrailing, startRadius: 0, endRadius: 260)
+                }
+        }
+    }
+
+    @ViewBuilder private var cover: some View {
+        if let data = state.artwork, let image = NSImage(data: data) {
+            Image(nsImage: image)
+                .resizable()
+                .renderingMode(.original)
+                // macOS can switch desktop widgets to accented rendering when
+                // another window is active. Album art must keep its own colors.
+                .widgetAccentedRenderingMode(.fullColor)
+                .scaledToFill()
+        } else {
+            RoundedRectangle(cornerRadius: 12).fill(.white.opacity(0.055))
+                .overlay(Image(systemName: "music.note").font(.system(size: compact ? 20 : 26, weight: .medium)).foregroundStyle(.orange.opacity(0.8)))
+        }
+    }
+
+    @ViewBuilder private var timeline: some View {
+        if let duration = state.duration, duration > 0, let position = state.position {
+            let bounded = min(duration, max(0, position))
+            let start = state.date.addingTimeInterval(-bounded)
+            let interval = start...start.addingTimeInterval(duration)
+            VStack(spacing: 4) {
                 Group {
-                    if let data = entry.state.artwork, let image = NSImage(data: data) { Image(nsImage: image).resizable().scaledToFit() }
-                    else { RoundedRectangle(cornerRadius: 10).fill(.white.opacity(0.08)).overlay(Image(systemName: "music.note").foregroundStyle(.orange)) }
-                }.frame(width: family == .systemSmall ? 48 : 70, height: family == .systemSmall ? 48 : 70).clipShape(RoundedRectangle(cornerRadius: 10))
-                if family != .systemSmall { metadata }
+                    if state.playing { ProgressView(timerInterval: interval, countsDown: false).labelsHidden() }
+                    else { ProgressView(value: bounded, total: duration) }
+                }
+                .tint(.orange)
+                HStack {
+                    if state.playing {
+                        Text(timerInterval: interval, countsDown: false, showsHours: false).frame(maxWidth: .infinity, alignment: .leading)
+                        Text(timerInterval: interval, countsDown: true, showsHours: false).multilineTextAlignment(.trailing).frame(maxWidth: .infinity, alignment: .trailing)
+                    } else {
+                        Text(Self.time(bounded))
+                        Spacer()
+                        Text("−" + Self.time(duration - bounded))
+                    }
+                }
+                .font(.system(size: 9, weight: .medium, design: .monospaced))
+                .foregroundStyle(.white.opacity(0.45))
             }
-            if family == .systemSmall { metadata }
-            if let duration = entry.state.duration, duration > 0, let position = entry.state.position {
-                if entry.state.playing {
-                    let start = entry.state.date.addingTimeInterval(-position)
-                    ProgressView(timerInterval: start...start.addingTimeInterval(duration), countsDown: false).labelsHidden().tint(.orange)
-                } else { ProgressView(value: min(duration, position), total: duration).tint(.orange) }
+            .accessibilityLabel("Playback progress")
+        } else {
+            VStack(spacing: 4) {
+                Capsule().fill(.white.opacity(0.12)).frame(height: 3)
+                HStack { Text("–:––"); Spacer(); Text("–:––") }
+                    .font(.system(size: 9, design: .monospaced)).foregroundStyle(.white.opacity(0.3))
             }
-            HStack {
-                control("backward.end.fill", "Previous", "previous")
-                Spacer()
-                control(entry.state.playing ? "pause.fill" : "play.fill", entry.state.playing ? "Pause" : "Play", entry.state.playing ? "pause" : "play")
-                Spacer()
-                control("forward.end.fill", "Next", "next")
-            }.buttonStyle(.plain)
-        }
-        .foregroundStyle(.white)
-        .containerBackground(Color(red: 0.04, green: 0.04, blue: 0.05), for: .widget)
-    }
-    private var metadata: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text(entry.state.title).font(.system(size: 15, weight: .semibold)).lineLimit(1)
-            Text(entry.state.artist).font(.system(size: 11)).foregroundStyle(.gray).lineLimit(1)
-            if let notice = entry.state.notice { Text(notice).font(.system(size: 10)).foregroundStyle(.secondary).lineLimit(1) }
         }
     }
-    private func control(_ symbol: String, _ label: String, _ command: String) -> some View {
-        Button(intent: MusicPlaybackIntent(command, state: entry.state)) {
-            Image(systemName: symbol).font(.system(size: 17)).frame(width: 32, height: 28)
-        }.disabled(!entry.state.connected || !entry.state.commands.contains(command)).accessibilityLabel(label)
+
+    private func control(_ symbol: String, _ label: String, _ command: String, primary: Bool = false) -> some View {
+        let available = state.connected && state.commands.contains(command)
+        return Button(intent: MusicPlaybackIntent(command, state: state)) {
+            Image(systemName: symbol)
+                .font(.system(size: primary ? 13 : 14, weight: .semibold))
+                .foregroundStyle(primary ? Color.black : Color.white.opacity(0.85))
+                .frame(width: 32, height: 32)
+                .background(primary ? Color.orange : Color.white.opacity(0.055), in: Circle())
+                .contentShape(Circle())
+        }
+        .disabled(!available)
+        .opacity(available ? 1 : 0.3)
+        .accessibilityLabel(label)
+    }
+
+    private static func time(_ seconds: Double) -> String {
+        let value = Int(min(359_999, max(0, seconds)))
+        return "\(value / 60):\(String(format: "%02d", value % 60))"
     }
 }
 

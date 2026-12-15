@@ -4,6 +4,11 @@ import Observation
 
 @MainActor @Observable
 final class PreferencesStore {
+    var waveAppearance: WaveAppearance {
+        didSet {
+            if let data = try? JSONEncoder().encode(waveAppearance) { UserDefaults.standard.set(data, forKey: "waveAppearance") }
+        }
+    }
     var browserFallbackEnabled: Bool {
         didSet { UserDefaults.standard.set(browserFallbackEnabled, forKey: "browserFallbackEnabled") }
     }
@@ -29,6 +34,10 @@ final class PreferencesStore {
     private(set) var loginEnabled = false
     var loginError: String?
     init() {
+        if let data = UserDefaults.standard.data(forKey: "waveAppearance"),
+           let saved = try? JSONDecoder().decode(WaveAppearance.self, from: data), saved.isValid {
+            waveAppearance = saved
+        } else { waveAppearance = WaveAppearance() }
         audioReactiveBars = UserDefaults.standard.object(forKey: "audioReactiveBars") as? Bool ?? true
         browserFallbackEnabled = UserDefaults.standard.bool(forKey: "browserFallbackEnabled")
         isEnabled = UserDefaults.standard.object(forKey: "isEnabled") as? Bool ?? true

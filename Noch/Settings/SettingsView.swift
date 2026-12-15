@@ -75,11 +75,17 @@ struct SettingsView: View {
                 DisclosureGroup("Preferences") {
                     VStack(alignment: .leading, spacing: 12) {
                         Toggle("Animate playback bars", isOn: $preferences.playbackBars)
+                        waveColorSettings
                         Toggle("React to system audio", isOn: $preferences.audioReactiveBars)
                         Text("Uses system output, including other sounds playing on your Mac. No microphone or audio files.").font(.caption).foregroundStyle(.secondary)
                         if preferences.audioReactiveBars {
                             Text(AudioReactiveMeter.shared.status).font(.caption).foregroundStyle(.secondary)
-                            Button("Retry Audio Access") { AudioReactiveMeter.shared.retry(playing: playback.isPlaying) }.controlSize(.small)
+                            HStack {
+                                Button("Allow System Audio") { AudioReactiveMeter.shared.requestAccess() }
+                                Button("Open Audio Permissions") { AudioReactiveMeter.shared.openPermissions() }
+                            }.controlSize(.small)
+                            Text("Allow System Audio requests macOS permission directly. If access was previously denied, open Audio Permissions and enable Noch. Returning here retries automatically.")
+                                .font(.caption).foregroundStyle(.secondary)
                         }
                         Toggle("Open Noch at login", isOn: Binding(get: { preferences.loginEnabled }, set: { preferences.setLoginEnabled($0) }))
                         Text(preferences.loginStatus).font(.caption).foregroundStyle(.secondary)
@@ -100,6 +106,44 @@ struct SettingsView: View {
         .onChange(of: preferences.audioReactiveBars) { _, _ in AudioReactiveMeter.shared.configure(enabled: preferences.audioReactiveBars && preferences.playbackBars, playing: playback.isPlaying) }
         .onChange(of: preferences.playbackBars) { _, _ in AudioReactiveMeter.shared.configure(enabled: preferences.audioReactiveBars && preferences.playbackBars, playing: playback.isPlaying) }
         .sheet(isPresented: $showingBrowserSetup) { BrowserSetupView(setup: browserSetup) }
+    }
+    private var waveColorSettings: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Picker("Wave colors", selection: $preferences.waveAppearance.mode) {
+                    ForEach(WaveColorMode.allCases) { mode in Text(mode.title).tag(mode) }
+                }.frame(maxWidth: 300)
+                Spacer()
+                PlaybackBars(playing: playback.isPlaying, enabled: preferences.playbackBars,
+                             reactive: preferences.audioReactiveBars, appearance: preferences.waveAppearance)
+            }
+            if preferences.waveAppearance.mode == .solid {
+                ColorPicker("Wave color", selection: Binding(get: { preferences.waveAppearance.solid.color },
+                    set: { preferences.waveAppearance.solid = WaveColor($0) }), supportsOpacity: false)
+            } else {
+                HStack(spacing: 16) {
+                    ForEach(0..<4) { index in
+                        ColorPicker("\(index + 1)", selection: Binding(get: { preferences.waveAppearance.palette[index].color },
+                            set: { preferences.waveAppearance.palette[index] = WaveColor($0) }), supportsOpacity: false)
+                            .accessibilityLabel("Wave palette color \(index + 1)")
+                    }
+                }
+                if preferences.waveAppearance.mode == .cycle {
+                    HStack {
+                        Text("Cycle duration")
+                        Slider(value: $preferences.waveAppearance.cycleDuration, in: 4...24, step: 1)
+                            .accessibilityLabel("Color cycle duration")
+                        Text("\(Int(preferences.waveAppearance.cycleDuration))s").monospacedDigit().frame(width: 28)
+                    }
+                    Text("Smoothly cycles through your palette while music plays. Respects Reduce Motion.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            Button("Reset wave colors") {
+                preferences.waveAppearance.solid = .orange
+                preferences.waveAppearance.palette = WaveColor.palette
+            }.controlSize(.small)
+        }
     }
     private var nowPlaying: some View {
         VStack(alignment: .leading, spacing: 14) {

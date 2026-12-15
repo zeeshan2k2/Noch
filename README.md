@@ -25,7 +25,7 @@
 - **Stay with the player.** Controls keep the expanded view open while your pointer is inside. Moving outside closes it with an animation.
 - **Add an Apple desktop widget.** Small and medium WidgetKit widgets show artwork, song details, progress, and playback controls in the macOS widget gallery.
 - **Let the bars follow the sound.** Audio reaction analyzes system output locally to drive the notch bars.
-- **Make it yours.** Toggle Noch, choose a music source, adjust playback bars, and optionally launch at login.
+- **Make it yours.** Choose solid, multicolor, or smoothly cycling notch waves. Customize the four-color palette and cycle speed, toggle Noch, choose a source, and optionally launch at login.
 - **Use another connection when needed.** Advanced settings include Apple Music and Spotify Automation adapters and an optional Chrome extension.
 
 Requires **macOS 15.4 or later**. Automatic detection depends on the player publishing its playback information to macOS; support varies by app.
@@ -44,10 +44,10 @@ open Noch.xcodeproj
 
 1. Select the **Noch** scheme and **My Mac** destination.
 2. Set your development team for **Noch** and **NochWidget** under **Signing & Capabilities**.
-3. Configure the same **`group.com.Noch`** App Group for both targets. If you use a different group, update both entitlements and `MusicWidgetStorage.group` in `Shared/NativeMusicWidget.swift` together.
+3. Both targets use **`$(DEVELOPMENT_TEAM).com.Noch.shared`**, expanded from your signing team. Keep their signing teams identical; this macOS group does not need separate group provisioning.
 4. Press **⌘R** to build and run.
 
-The app embeds the native widget extension and the playback adapter. Widget sharing requires valid App Group provisioning. Release packaging, notarization, and a downloadable installer are not included in these instructions.
+The app embeds the native widget extension and the playback adapter. Widget sharing requires the same signing team on the app and extension. Release packaging, notarization, and a downloadable installer are not included in these instructions.
 
 ## Usage
 
@@ -77,7 +77,11 @@ Keep Noch running with detection enabled to supply current music. The widget sho
 
 **React to system audio** is enabled by default for new installs. Allow system-audio access when macOS requests it, or turn it off in Preferences. The four bars respond to the system output mix, including sounds from other apps. Disable the option to return to the regular playback animation. Reduce Motion disables reactive capture.
 
-If the bars stay flat, check **System Settings → Privacy & Security → Screen & System Audio Recording**, then use **Retry Audio Access**. Signed-app capture and permission behavior still need manual verification.
+**Allow System Audio** starts the native macOS permission request, even while playback is paused. macOS controls the consent dialog and any authentication it requires. If you previously denied access, click **Open Audio Permissions** and enable Noch under **System Audio Recording Only**. Returning to Noch retries capture automatically. Noch does not reset existing permission choices.
+
+### Wave colors
+
+In Preferences, choose **Solid**, **Multicolor**, or **Color Cycle** under **Wave colors**. Pick a solid color, or edit the four palette colors used by multicolor and cycling modes. The starting palette is purple, orange, blue, and pink; cycle duration is adjustable from 4–24 seconds. Choices are saved between launches and appear in both notch sizes. Reduce Motion keeps cycling colors static.
 
 ### Defaults
 
@@ -86,6 +90,7 @@ If the bars stay flat, check **System Settings → Privacy & Security → Screen
 | Noch enabled | On |
 | Music source | Automatic |
 | Playback bars | On |
+| Wave colors | Solid orange |
 | React to system audio | On; requires macOS permission |
 | Launch at login | Off until enabled |
 | Advanced source connections | Optional |
@@ -116,7 +121,7 @@ Yes. The player appears at the top of the display.
 
 ### Why is the desktop widget missing?
 
-Build and run the app with the embedded **NochWidget** extension. Both targets need the same signing team and correctly provisioned App Group. Then look for **Noch** in **Edit Widgets**. Gallery registration must be checked with the signed app.
+Build and run the app with the embedded **NochWidget** extension. Both targets need the same signing team and matching team-prefixed App Group. Then look for **Noch** in **Edit Widgets**. Gallery registration must be checked with the signed app.
 
 ### Why are some controls unavailable?
 
@@ -134,9 +139,9 @@ Run checks from the repository root with Xcode selected as your active developer
 ./scripts/check.sh
 ```
 
-Checks cover app and widget source compilation, playback payloads, timeline behavior, source selection, process shutdown, optional browser integration, and project wiring. They do not install or launch the GUI, capture system audio, change playback, or register the widget.
+Checks cover app and widget source compilation, playback payloads, timeline behavior, source selection, process shutdown, optional browser integration, and project wiring. After building, `python3 Tests/built-app-checks.py /path/to/Noch.app` also verifies the final audio permission message and expanded shared-group metadata. They do not install or launch the GUI, capture system audio, change playback, or register the widget.
 
-Automatic metadata, artwork, and seeking have been verified against the installed YouTube Music app. The widget extension also builds unsigned. Signed widget registration, widget actions, audio permission/capture, physical-notch interaction, fullscreen Spaces, and display changes still require manual checks.
+Automatic metadata, artwork, and seeking have been verified against the installed YouTube Music app. Native widget sharing and audio reaction have also been confirmed by the owner. App and widget signed builds and cross-process sharing fixtures pass. The first-use permission prompt and refreshed widget layout still need checking in the running app; development checks do not reset existing permissions.
 
 ## Contributing
 

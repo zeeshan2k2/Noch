@@ -20,6 +20,7 @@ struct PlaybackBars: View {
     let playing: Bool
     let enabled: Bool
     var reactive: Bool = false
+    var appearance = WaveAppearance()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var body: some View {
         TimelineView(.animation(minimumInterval: 1 / 15, paused: !playing || !enabled || reduceMotion)) { context in
@@ -29,7 +30,8 @@ struct PlaybackBars: View {
                     let height = reactive
                         ? 3 + (playing && enabled && !reduceMotion ? 18 * AudioReactiveMeter.shared.levels[index] : 0)
                         : (playing && enabled && !reduceMotion ? 6 + 13 * (0.5 + 0.5 * sin(time * 4.2 + Double(index) * 1.8)) : Double([6, 13, 10, 7][index]))
-                    Capsule().fill(.orange).frame(width: 3, height: height)
+                    Capsule().fill(appearance.barColor(index, time: time, animate: playing && enabled && !reduceMotion).color)
+                        .frame(width: 3, height: height)
                 }
             }
             .frame(width: 24, height: 24)
@@ -48,7 +50,7 @@ struct CompactPlayerView: View {
             HStack(spacing: 0) {
                 Color.clear.frame(width: 24, height: 24).frame(width: 42)
                 Spacer(minLength: 0)
-                PlaybackBars(playing: playback.isPlaying, enabled: preferences.playbackBars, reactive: preferences.audioReactiveBars).frame(width: 42)
+                PlaybackBars(playing: playback.isPlaying, enabled: preferences.playbackBars, reactive: preferences.audioReactiveBars, appearance: preferences.waveAppearance).frame(width: 42)
             }
             .frame(width: presentation.geometry.compactSize.width, height: presentation.geometry.compactSize.height)
             .contentShape(Rectangle())
@@ -79,7 +81,7 @@ struct ExpandedPlayerView: View {
                     }
                     Spacer(minLength: 4)
                     if snapshot.status == .buffering { ProgressView().controlSize(.small) }
-                    else { PlaybackBars(playing: playback.isPlaying, enabled: preferences.playbackBars, reactive: preferences.audioReactiveBars) }
+                    else { PlaybackBars(playing: playback.isPlaying, enabled: preferences.playbackBars, reactive: preferences.audioReactiveBars, appearance: preferences.waveAppearance) }
                 }
                 PlayerTimelineView(playback: playback, presentation: presentation)
                 HStack(spacing: 42) {

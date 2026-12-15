@@ -7,6 +7,8 @@ xcrun swiftc -typecheck -parse-as-library -swift-version 5 -target arm64-apple-m
 xcrun swiftc -typecheck -parse-as-library -target arm64-apple-macos15.4 -module-cache-path "$CHECK_DIR/cache" Shared/NativeMusicWidget.swift NochWidget/NochMusicWidget.swift
 xcrun swiftc -parse-as-library -target arm64-apple-macos15.4 -module-cache-path "$CHECK_DIR/cache" Shared/NativeMusicWidget.swift Tests/WidgetChecks.swift -o "$CHECK_DIR/widget-checks"
 "$CHECK_DIR/widget-checks"
+xcrun swiftc -parse-as-library -target arm64-apple-macos15.4 -module-cache-path "$CHECK_DIR/cache" Noch/Player/WaveAppearance.swift Tests/WaveAppearanceChecks.swift -o "$CHECK_DIR/wave-checks"
+"$CHECK_DIR/wave-checks"
 xcrun swiftc -typecheck -module-cache-path "$CHECK_DIR/cache" NativeHost/main.swift
 xcrun swiftc -parse-as-library -target arm64-apple-macos15.4 -module-cache-path "$CHECK_DIR/cache" \
   Noch/Media/MediaModels.swift Noch/Media/PlaybackStore.swift Noch/Media/ArtworkLoader.swift \

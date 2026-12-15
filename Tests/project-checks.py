@@ -63,12 +63,20 @@ assert any(objects[objects[key]['fileRef']].get('path') == 'NochWidget.appex' fo
 with Path('WidgetSupport/Widget.entitlements').open('rb') as file:
     widget_entitlements = plistlib.load(file)
 assert widget_entitlements['com.apple.security.app-sandbox']
-assert widget_entitlements['com.apple.security.application-groups'] == entitlements['com.apple.security.application-groups'] == ['group.com.Noch']
+assert widget_entitlements['com.apple.security.application-groups'] == entitlements['com.apple.security.application-groups'] == ['$(DEVELOPMENT_TEAM).com.Noch.shared']
 with Path('WidgetSupport/Info.plist').open('rb') as file:
-    assert plistlib.load(file)['NSExtension']['NSExtensionPointIdentifier'] == 'com.apple.widgetkit-extension'
+    widget_info = plistlib.load(file)
+    assert widget_info['NSExtension']['NSExtensionPointIdentifier'] == 'com.apple.widgetkit-extension'
+    assert widget_info['NochAppGroupIdentifier'] == '$(DEVELOPMENT_TEAM).com.Noch.shared'
 for target in (app, widget):
     source_phase = next(objects[key] for key in target['buildPhases'] if objects[key]['isa'] == 'PBXSourcesBuildPhase')
     assert any(objects[objects[key]['fileRef']].get('path') == 'Shared/NativeMusicWidget.swift' for key in source_phase['files'])
 for config in objects[app['buildConfigurationList']]['buildConfigurations']:
-    assert objects[config]['buildSettings'].get('INFOPLIST_KEY_NSAudioCaptureUsageDescription')
+    settings = objects[config]['buildSettings']
+    assert settings['INFOPLIST_FILE'] == 'AppSupport/Info.plist'
 print('Native widget checks passed: embedded extension, shared intent source, matching App Groups, and audio usage description.')
+
+with Path("AppSupport/Info.plist").open("rb") as file:
+    app_info = plistlib.load(file)
+    assert app_info["NochAppGroupIdentifier"] == widget_info["NochAppGroupIdentifier"]
+    assert app_info["NSAudioCaptureUsageDescription"].strip()
