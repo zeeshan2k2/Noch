@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/zeeshan2k2/Noch/releases/latest/download/Noch.dmg"><strong>Download for macOS</strong></a><br>
-  v1.0.0 · macOS 15.4+ · Apple Silicon &amp; Intel
+  v1.0.1 · macOS 15.4+ · Apple Silicon &amp; Intel
 </p>
 
 <p align="center">
@@ -39,7 +39,7 @@ Requires **macOS 15.4 or later**. Automatic detection depends on the player publ
 
 ### Download
 
-**[Download Noch.dmg](https://github.com/zeeshan2k2/Noch/releases/latest/download/Noch.dmg)** — version 1.0.0, universal app for Apple Silicon and Intel Macs running macOS 15.4 or later.
+**[Download Noch.dmg](https://github.com/zeeshan2k2/Noch/releases/latest/download/Noch.dmg)** — version 1.0.1, universal app for Apple Silicon and Intel Macs running macOS 15.4 or later.
 
 1. Open the DMG and drag **Noch** into **Applications**.
 2. Launch Noch from Applications and play music in your usual app.
@@ -48,9 +48,9 @@ Requires **macOS 15.4 or later**. Automatic detection depends on the player publ
 
 To update, quit Noch and replace the app in Applications. Settings are stored separately.
 
-This first release is signed with an **Apple Development** certificate and is **not notarized by Apple**. If macOS blocks it, follow [Apple’s instructions for opening an app from an unidentified developer](https://support.apple.com/en-us/102445). Only proceed if you trust the download.
+This release is signed with an **Apple Development** certificate and is **not notarized by Apple**. If macOS blocks it, follow [Apple’s instructions for opening an app from an unidentified developer](https://support.apple.com/en-us/102445). Only proceed if you trust the download.
 
-[Release notes and SHA-256 checksum](https://github.com/zeeshan2k2/Noch/releases/tag/v1.0.0) are available on the release page.
+[Release notes and SHA-256 checksum](https://github.com/zeeshan2k2/Noch/releases/tag/v1.0.1) are available on the release page.
 
 ### Build from source
 
@@ -99,6 +99,8 @@ Playback controls are available only when the source supports them. Missing artw
 ### Apple desktop widget
 
 After running a signed build with its embedded extension, right-click the desktop, choose **Edit Widgets**, search for **Noch**, and add **Noch Music** in small or medium size. It also works in Notification Center.
+
+Choose **Widget accent** and **Widget background** in Noch’s **Apple desktop widget** settings. These saved choices apply to all Noch widgets.
 
 Keep Noch running with detection enabled to supply current music. The widget shows artwork, title, artist, progress, and previous/play/pause/next controls. WidgetKit controls refresh timing, so updates may lag behind the notch. The widget timeline is read-only; use the notch player to scrub.
 
