@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/app-icon-source.png" width="128" height="128" alt="Noch app icon">
+</p>
+
 <h1 align="center">Noch</h1>
 
 <p align="center">
@@ -6,7 +10,8 @@
 </p>
 
 <p align="center">
-  macOS 15.4+ · Built with SwiftUI and AppKit
+  <a href="https://github.com/zeeshan2k2/Noch/releases/latest/download/Noch.dmg"><strong>Download for macOS</strong></a><br>
+  v1.0.0 · macOS 15.4+ · Apple Silicon &amp; Intel
 </p>
 
 <p align="center">
@@ -32,6 +37,21 @@ Requires **macOS 15.4 or later**. Automatic detection depends on the player publ
 
 ## Installation
 
+### Download
+
+**[Download Noch.dmg](https://github.com/zeeshan2k2/Noch/releases/latest/download/Noch.dmg)** — version 1.0.0, universal app for Apple Silicon and Intel Macs running macOS 15.4 or later.
+
+1. Open the DMG and drag **Noch** into **Applications**.
+2. Launch Noch from Applications and play music in your usual app.
+3. Allow **System Audio Recording** when prompted for reactive waves. This is optional; playback detection and controls work without it.
+4. To add the desktop widget, right-click the desktop → **Edit Widgets** → **Noch**.
+
+To update, quit Noch and replace the app in Applications. Settings are stored separately.
+
+This first release is signed with an **Apple Development** certificate and is **not notarized by Apple**. If macOS blocks it, follow [Apple’s instructions for opening an app from an unidentified developer](https://support.apple.com/en-us/102445). Only proceed if you trust the download.
+
+[Release notes and SHA-256 checksum](https://github.com/zeeshan2k2/Noch/releases/tag/v1.0.0) are available on the release page.
+
 ### Build from source
 
 Development has been checked with **Xcode 27.1**.
@@ -47,7 +67,16 @@ open Noch.xcodeproj
 3. Both targets use **`$(DEVELOPMENT_TEAM).com.Noch.shared`**, expanded from your signing team. Keep their signing teams identical; this macOS group does not need separate group provisioning.
 4. Press **⌘R** to build and run.
 
-The app embeds the native widget extension and the playback adapter. Widget sharing requires the same signing team on the app and extension. Release packaging, notarization, and a downloadable installer are not included in these instructions.
+The app embeds the native widget extension and the playback adapter. Widget sharing requires the same signing team on the app and extension. The packaged release uses the same app and widget sharing configuration.
+
+To create a local universal DMG using a certificate in your keychain:
+
+```sh
+NOCH_SIGNING_IDENTITY="Apple Development: Your Name (CERTIFICATE_ID)" \
+  ./scripts/create-dmg.sh ./dist/Noch.dmg
+```
+
+For a different signing team, also set `NOCH_DEVELOPMENT_TEAM` to your Team ID. The script verifies signatures, embedded components, both architectures, and built metadata before creating the DMG and checksum. It refuses ad-hoc signing and existing output files. Public Developer ID distribution also requires notarization; the script does not notarize.
 
 ## Usage
 

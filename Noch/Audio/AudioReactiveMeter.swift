@@ -15,6 +15,7 @@ final class AudioReactiveMeter {
     private var outputID = AudioObjectID(kAudioObjectUnknown)
     private var retryWhenActive = false
     private var activationObserver: NSObjectProtocol?
+    private var barMotion = AudioBarMotion()
 
     private init() {
         activationObserver = NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
@@ -53,6 +54,7 @@ final class AudioReactiveMeter {
             attempted = false
             capture?.stop(); capture = nil
             levels = [0, 0, 0, 0]
+            barMotion = AudioBarMotion()
             timer?.invalidate(); timer = nil
             status = !enabled ? "Audio reaction is off." : (!playing ? "Waiting for music to play." : "Audio reaction is paused for Reduce Motion.")
             return
@@ -77,7 +79,7 @@ final class AudioReactiveMeter {
                     let reading = capture.reading()
                     let now = ProcessInfo.processInfo.systemUptime
                     let next = now - reading.updatedAt < 0.5 ? reading.levels : [0, 0, 0, 0]
-                    self.levels = zip(self.levels, next).map { old, new in old + (new - old) * (new > old ? 0.75 : 0.25) }
+                    self.levels = self.barMotion.update(bands: next)
                     if now - reading.audibleAt < 2 {
                         self.status = "Receiving system audio. Bars are reacting to the sound."
                     } else if now - self.startedAt > 3 {
@@ -93,6 +95,7 @@ final class AudioReactiveMeter {
         timer?.invalidate(); timer = nil
         capture?.stop(); capture = nil
         levels = [0, 0, 0, 0]
+        barMotion = AudioBarMotion()
         attempted = false
         configure(enabled: enabled, playing: playing)
     }

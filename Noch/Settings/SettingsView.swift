@@ -15,8 +15,8 @@ struct SettingsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 HStack(spacing: 12) {
-                    Image(systemName: "waveform").font(.system(size: 28, weight: .semibold)).foregroundStyle(.orange)
-                        .frame(width: 48, height: 48).background(.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 14))
+                    Image(nsImage: NSApplication.shared.applicationIconImage).resizable().scaledToFit()
+                        .frame(width: 52, height: 52)
                     VStack(alignment: .leading, spacing: 3) {
                         Text("Noch").font(.system(size: 26, weight: .bold))
                         Text("Your music, right beside the notch.").foregroundStyle(.secondary)
