@@ -33,6 +33,7 @@
 		DDE72814D5A0523A4791B5DC /* Vendor/MediaRemoteAdapter/src/adapter/commands.m in Sources */ = {isa = PBXBuildFile; fileRef = BA5675C185E8F7C4D2CA845B /* Vendor/MediaRemoteAdapter/src/adapter/commands.m */; };
 		FF86BC7815D93ECADFF0D035 /* Shared/NativeMusicWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 255275359FAB5BB1AF2FC86D /* Shared/NativeMusicWidget.swift */; };
 		FFC5BF6A5E3622F366591A6A /* nochy-host in Embed Browser Helper */ = {isa = PBXBuildFile; fileRef = 80E9849D0AEC2D6FD4ACB907 /* nochy-host */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		ABCF00112233445566778801 = {isa = PBXBuildFile; fileRef = ABCF00112233445566778802; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -116,6 +117,7 @@
 		E538ADCAFDBB1C8CC6439464 /* Vendor/MediaRemoteAdapter/bin/mediaremote-adapter.pl */ = {isa = PBXFileReference; lastKnownFileType = text.script.perl; path = "Vendor/MediaRemoteAdapter/bin/mediaremote-adapter.pl"; sourceTree = SOURCE_ROOT; };
 		EDF0FDDEC9236351656E2CDE /* Vendor/MediaRemoteAdapter/src/adapter/globals.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Vendor/MediaRemoteAdapter/src/adapter/globals.m; sourceTree = SOURCE_ROOT; };
 		EDF9FC842C075A30C7E2CB8D /* Vendor/MediaRemoteAdapter/LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = Vendor/MediaRemoteAdapter/LICENSE; sourceTree = SOURCE_ROOT; };
+		ABCF00112233445566778802 = {isa = PBXFileReference; lastKnownFileType = image.icns; path = WidgetSupport/Noch.icns; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -248,6 +250,7 @@
 			buildPhases = (
 				746415002A35067873F5938F /* Sources */,
 				E76DFB1C224E2EBF936C216C /* Frameworks */,
+				ABCF00112233445566778803 /* Widget Resources */,
 			);
 			buildRules = (
 			);
@@ -316,6 +319,7 @@
 				3F4468A05920668A4AAD526F /* BrowserExtension/NochBrowserExtension in Resources */,
 			);
 		};
+		ABCF00112233445566778803 = {isa = PBXResourcesBuildPhase; files = (ABCF00112233445566778801, ); };
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */

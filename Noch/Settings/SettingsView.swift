@@ -28,6 +28,13 @@ struct SettingsView: View {
                 nowPlaying
                 VStack(alignment: .leading, spacing: 8) {
                     Label("Apple desktop widget", systemImage: "square.grid.2x2").font(.headline)
+                    Picker("Widget accent", selection: $preferences.widgetAppearance.accent) {
+                        ForEach(WidgetAccent.allCases) { choice in Text(choice.title).tag(choice) }
+                    }
+                    Picker("Widget background", selection: $preferences.widgetAppearance.background) {
+                        ForEach(WidgetBackground.allCases) { choice in Text(choice.title).tag(choice) }
+                    }
+                    Text("Colors apply to all Noch widgets.").font(.caption).foregroundStyle(.secondary)
                     Text("Right-click your desktop → Edit Widgets → Noch → Noch Music. Choose small or medium.")
                         .font(.callout).foregroundStyle(.secondary)
                     Text("Widget updates are scheduled by macOS. Open Noch for live scrubbing.").font(.caption).foregroundStyle(.secondary)

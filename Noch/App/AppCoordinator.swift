@@ -32,6 +32,7 @@ final class AppCoordinator: NSObject, NSApplicationDelegate {
         if preferences.isEnabled { connectLive() }
         else { playback.disconnect() }
         nativeWidget = NativeWidgetPublisher(playback: playback)
+        MusicWidgetStorage.writeAppearance(preferences.widgetAppearance)
         nativeWidget?.refresh()
         showControls()
     }

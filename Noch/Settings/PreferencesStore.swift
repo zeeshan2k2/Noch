@@ -4,6 +4,12 @@ import Observation
 
 @MainActor @Observable
 final class PreferencesStore {
+    var widgetAppearance: WidgetAppearance {
+        didSet {
+            if let data = try? JSONEncoder().encode(widgetAppearance) { UserDefaults.standard.set(data, forKey: "widgetAppearance") }
+            if let error = MusicWidgetStorage.writeAppearance(widgetAppearance) { NativeWidgetStatus.shared.message = error }
+        }
+    }
     var waveAppearance: WaveAppearance {
         didSet {
             if let data = try? JSONEncoder().encode(waveAppearance) { UserDefaults.standard.set(data, forKey: "waveAppearance") }
@@ -34,6 +40,7 @@ final class PreferencesStore {
     private(set) var loginEnabled = false
     var loginError: String?
     init() {
+        widgetAppearance = UserDefaults.standard.data(forKey: "widgetAppearance").flatMap { try? JSONDecoder().decode(WidgetAppearance.self, from: $0) } ?? WidgetAppearance()
         if let data = UserDefaults.standard.data(forKey: "waveAppearance"),
            let saved = try? JSONDecoder().decode(WaveAppearance.self, from: data), saved.isValid {
             waveAppearance = saved

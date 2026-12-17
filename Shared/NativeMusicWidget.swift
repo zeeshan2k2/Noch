@@ -2,6 +2,34 @@ import AppKit
 import WidgetKit
 import AppIntents
 import OSLog
+import SwiftUI
+
+enum WidgetAccent: String, Codable, CaseIterable, Identifiable {
+    case orange, purple, blue, pink, mint
+    var id: String { rawValue }
+    var title: String { rawValue.capitalized }
+    var color: Color {
+        switch self { case .orange: .orange; case .purple: .purple; case .blue: .blue; case .pink: .pink; case .mint: .mint }
+    }
+}
+enum WidgetBackground: String, Codable, CaseIterable, Identifiable {
+    case charcoal, midnight, plum, ivory
+    var id: String { rawValue }
+    var title: String { rawValue.capitalized }
+    var color: Color {
+        switch self {
+        case .charcoal: Color(red: 0.055, green: 0.055, blue: 0.065)
+        case .midnight: Color(red: 0.025, green: 0.06, blue: 0.14)
+        case .plum: Color(red: 0.11, green: 0.04, blue: 0.14)
+        case .ivory: Color(red: 0.97, green: 0.94, blue: 0.88)
+        }
+    }
+    var foreground: Color { self == .ivory ? .black : .white }
+}
+struct WidgetAppearance: Codable, Equatable {
+    var accent: WidgetAccent = .orange
+    var background: WidgetBackground = .charcoal
+}
 
 struct MusicWidgetState: Codable {
     var date = Date()
@@ -29,6 +57,20 @@ struct MusicWidgetState: Codable {
 }
 
 enum MusicWidgetStorage {
+    static func readAppearance() -> WidgetAppearance {
+        guard let url = url?.deletingLastPathComponent().appendingPathComponent("appearance.json"),
+              let data = try? Data(contentsOf: url), data.count < 4096,
+              let value = try? JSONDecoder().decode(WidgetAppearance.self, from: data) else { return WidgetAppearance() }
+        return value
+    }
+    @discardableResult static func writeAppearance(_ value: WidgetAppearance) -> String? {
+        guard let url = url?.deletingLastPathComponent().appendingPathComponent("appearance.json") else { return "Widget sharing is unavailable." }
+        do {
+            try JSONEncoder().encode(value).write(to: url, options: .atomic)
+            WidgetCenter.shared.reloadTimelines(ofKind: kind)
+            return nil
+        } catch { return error.localizedDescription }
+    }
     static let kind = "NochMusicWidget"
     // macOS team-prefixed groups are authorized by the signing team, without
     // requiring separate group provisioning for the widget extension.

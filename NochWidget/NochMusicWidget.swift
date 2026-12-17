@@ -1,7 +1,11 @@
 import SwiftUI
 import WidgetKit
 
-struct MusicEntry: TimelineEntry { let date: Date; let state: MusicWidgetState }
+struct MusicEntry: TimelineEntry {
+    let date: Date
+    let state: MusicWidgetState
+    var appearance = MusicWidgetStorage.readAppearance()
+}
 struct MusicTimeline: TimelineProvider {
     func placeholder(in context: Context) -> MusicEntry { MusicEntry(date: .now, state: .empty) }
     func getSnapshot(in context: Context, completion: @escaping (MusicEntry) -> Void) {
@@ -23,6 +27,8 @@ struct MusicWidgetView: View {
     @Environment(\.widgetFamily) private var family
     private var compact: Bool { family == .systemSmall }
     private var state: MusicWidgetState { entry.state }
+    private var accent: Color { entry.appearance.accent.color }
+    private var ink: Color { entry.appearance.background.foreground }
     private var hasTrack: Bool { !state.session.isEmpty }
 
     var body: some View {
@@ -39,14 +45,14 @@ struct MusicWidgetView: View {
                             .tracking(1.2)
                     }
                     .font(.system(size: 8, weight: .semibold))
-                    .foregroundStyle(hasTrack && state.playing ? Color.orange : Color.white.opacity(0.5))
+                    .foregroundStyle(hasTrack && state.playing ? accent : ink.opacity(0.5))
                     Text(state.title)
                         .font(.system(size: compact ? 13 : 16, weight: .semibold))
                         .lineLimit(compact ? 2 : 1)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ink)
                     Text(state.notice ?? state.artist)
                         .font(.system(size: compact ? 10 : 12))
-                        .foregroundStyle(.white.opacity(0.55))
+                        .foregroundStyle(ink.opacity(0.55))
                         .lineLimit(compact ? 1 : 2)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -68,12 +74,12 @@ struct MusicWidgetView: View {
             .buttonStyle(.plain)
         }
         .containerBackground(for: .widget) {
-            Color(red: 0.055, green: 0.055, blue: 0.065)
+            entry.appearance.background.color
                 .overlay(alignment: .topLeading) {
                     LinearGradient(colors: [.white.opacity(0.075), .clear], startPoint: .topLeading, endPoint: .bottomTrailing)
                 }
                 .overlay(alignment: .bottomTrailing) {
-                    RadialGradient(colors: [.orange.opacity(hasTrack ? 0.10 : 0.025), .clear], center: .bottomTrailing, startRadius: 0, endRadius: 260)
+                    RadialGradient(colors: [accent.opacity(hasTrack ? 0.10 : 0.025), .clear], center: .bottomTrailing, startRadius: 0, endRadius: 260)
                 }
         }
     }
@@ -88,8 +94,12 @@ struct MusicWidgetView: View {
                 .widgetAccentedRenderingMode(.fullColor)
                 .scaledToFill()
         } else {
-            RoundedRectangle(cornerRadius: 12).fill(.white.opacity(0.055))
-                .overlay(Image(systemName: "music.note").font(.system(size: compact ? 20 : 26, weight: .medium)).foregroundStyle(.orange.opacity(0.8)))
+            if let url = Bundle.main.url(forResource: "Noch", withExtension: "icns"), let icon = NSImage(contentsOf: url) {
+                Image(nsImage: icon).resizable().renderingMode(.original).widgetAccentedRenderingMode(.fullColor).scaledToFit()
+            } else {
+                RoundedRectangle(cornerRadius: 12).fill(ink.opacity(0.055))
+                    .overlay(Image(systemName: "music.note").foregroundStyle(accent))
+            }
         }
     }
 
@@ -103,7 +113,7 @@ struct MusicWidgetView: View {
                     if state.playing { ProgressView(timerInterval: interval, countsDown: false).labelsHidden() }
                     else { ProgressView(value: bounded, total: duration) }
                 }
-                .tint(.orange)
+                .tint(accent)
                 HStack {
                     if state.playing {
                         Text(timerInterval: interval, countsDown: false, showsHours: false).frame(maxWidth: .infinity, alignment: .leading)
@@ -115,14 +125,14 @@ struct MusicWidgetView: View {
                     }
                 }
                 .font(.system(size: 9, weight: .medium, design: .monospaced))
-                .foregroundStyle(.white.opacity(0.45))
+                .foregroundStyle(ink.opacity(0.45))
             }
             .accessibilityLabel("Playback progress")
         } else {
             VStack(spacing: 4) {
-                Capsule().fill(.white.opacity(0.12)).frame(height: 3)
+                Capsule().fill(ink.opacity(0.12)).frame(height: 3)
                 HStack { Text("–:––"); Spacer(); Text("–:––") }
-                    .font(.system(size: 9, design: .monospaced)).foregroundStyle(.white.opacity(0.3))
+                    .font(.system(size: 9, design: .monospaced)).foregroundStyle(ink.opacity(0.3))
             }
         }
     }
@@ -132,9 +142,9 @@ struct MusicWidgetView: View {
         return Button(intent: MusicPlaybackIntent(command, state: state)) {
             Image(systemName: symbol)
                 .font(.system(size: primary ? 13 : 14, weight: .semibold))
-                .foregroundStyle(primary ? Color.black : Color.white.opacity(0.85))
+                .foregroundStyle(primary ? (entry.appearance.accent == .purple || entry.appearance.accent == .blue ? Color.white : Color.black) : ink.opacity(0.85))
                 .frame(width: 32, height: 32)
-                .background(primary ? Color.orange : Color.white.opacity(0.055), in: Circle())
+                .background(primary ? accent : ink.opacity(0.055), in: Circle())
                 .contentShape(Circle())
         }
         .disabled(!available)
