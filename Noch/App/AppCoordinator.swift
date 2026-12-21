@@ -54,7 +54,7 @@ final class AppCoordinator: NSObject, NSApplicationDelegate {
     }
     private func createMenu() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        item.button?.image = NSImage(systemSymbolName: "waveform", accessibilityDescription: "Noch")
+        item.button?.image = MenuBarIcon.make()
         item.button?.toolTip = "Noch — click to open controls"
         item.button?.target = self; item.button?.action = #selector(statusClicked)
         item.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
